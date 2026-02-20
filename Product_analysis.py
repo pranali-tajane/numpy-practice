@@ -1,6 +1,6 @@
 #1D → a line
 #2D → a table
-#3D → a stack of tables
+#3D → a stack of 2D tables
 # like  below stack
 #it's like table(10P,5D) per city
 #City: Mumbai
@@ -23,7 +23,7 @@
 import numpy as np
 from openpyxl import Workbook
 ##random.randint(low,high,shape)
-cities = ["Mumbai", "Delhi", "Chennai"] #3 blocks
+cities = ["Mumbai", "Delhi", "Chennai"] 
 days = ["Day1", "Day2", "Day3", "Day4", "Day5"]
 products = [f"P{i+1}" for i in range(10)]
 print(cities)
@@ -32,7 +32,7 @@ print(products)
 
 #Axis 0 = city , Axis 1 = Products , Axis 2 = Days
 
-#sales_data = np.random.randint(50, 200, size=(len(cities), len(products), len(days))) #(3,10,5)
+#sales_data = np.random.randint(50, 200, size=(len(cities), len(products), len(days))) #(3,10,5) 3D array
 #np.save("sales_data.npy",sales_data)
 sales_data=np.load("sales_data.npy")
 print("final sales data",sales_data)
@@ -68,9 +68,9 @@ for product, sale_m in zip(products,mumbai_block):
 ws.append([])
 ws.append(["delhi_block"])
 
-delhi_block = sales_data[1]  #2D numpy array
+delhi_block = sales_data[1]  #one 2d=D table from 3D array (stak of 3 , 2D tables)
 print(delhi_block)
-ws.append(["Products"] + days)
+ws.append(["Products"] + days)  #excel header
 for product, sale_d in zip(products,delhi_block): 
     ws.append([product] + sale_d.tolist()) 
 
@@ -88,32 +88,29 @@ for product, sale_c in zip(products,Chennai_block):
 #Top selling product in each city 
 #->Which product sold the MOST in total (across all days) in that city.meaning we need to add the Products row
 #-> then it will give 1d array 
-#finding max is wrong 
-#np.max(mumbai)
-#np.argmax(mumbai)
+#finding max is wrong  , #np.max(mumbai) ,#np.argmax(mumbai)
 #P3 sold 199 units on Day 2 → This becomes max
 #But maybe P1sold 150 every day → total 750 → Actually better product!
 
-#sum of sales through all days for each product(row)
+#sum of sales through all days for each product(row) ,operation on 2D array of mumbai_block
 mumbai_product_total =mumbai_block.sum(axis=1)
-print('mumbai_product_total_mumbai_block.sum',mumbai_product_total)
-#mumbai_product_total_mumbai_block.sum [720 711 608 593 648 616 680 614 514 595]#1D array like products , both can be mapped now
+print('mumbai_product_total_mumbai_block_sum',mumbai_product_total)
+#mumbai_product_total_mumbai_block_sum-> [720 711 608 593 648 616 680 614 514 595]#1D array like products , both can be mapped now
 mumbai_product_total_np =np.sum(mumbai_block,axis=1,dtype=int)
-print('mumbai_product_total_np.sum',mumbai_product_total_np)
-#mumbai_product_total_np.sum [720 711 608 593 648 616 680 614 514 595]
+print('mumbai_product_total_np_sum',mumbai_product_total_np)
+#mumbai_product_total_np_sum -> [720 711 608 593 648 616 680 614 514 595]
 
 #now find max sales and max sale index from mumbai_product_total
 max_sales_mumbai = np.max(mumbai_product_total)
 print("max selling product in mumbai_block after summing sales from all days",max_sales_mumbai)
 
-index_top_product_mumbai = np.argmax(mumbai_product_total)
-print("flat_index_top_product_mumbai",index_top_product_mumbai)
+index_max_sales_mumbai = np.argmax(mumbai_product_total)
+print("flat_index_top_product_mumbai",index_max_sales_mumbai)
 
 ws.append([])
 ws.append(["Top selling product in each city"])
 ws.append(["City", "Product" , "Sale"])
-ws.append(["mumbai" , products[index_top_product_mumbai] , max_sales_mumbai])
-
+ws.append(["mumbai" , products[index_max_sales_mumbai] , max_sales_mumbai])
 ws.append([])
 
 #Delhi block
@@ -123,13 +120,11 @@ print('mumbai_product_total_delhi_block.sum',Delhi_product_total)
 max_sales_delhi = np.max(Delhi_product_total)
 print("max selling product in delhi_block after summing sales from all days",max_sales_delhi)
 
-index_top_product_delhi = np.argmax(Delhi_product_total)
-print("flat_index_top_product_delhi",index_top_product_delhi)
+index_max_sales_delhi= np.argmax(Delhi_product_total)
+print("flat_index_top_product_delhi",index_max_sales_delhi)
 
 
-ws.append(["Delhi" , products[index_top_product_delhi] , max_sales_delhi])
-
-
+ws.append(["Delhi" , products[index_max_sales_delhi] , max_sales_delhi])
 ws.append([])
 
 #Chennai block
@@ -139,14 +134,13 @@ print('mumbai_product_total_Chennai_block.sum',Chennai_product_total)
 max_sales_Chennai = np.max(Chennai_product_total)
 print("max selling product in chennai_block after summing sales from all days",max_sales_Chennai)
 
-index_top_product_Chennai = np.argmax(Chennai_product_total)
-print("flat_index_top_product_chennai",index_top_product_Chennai)
+index_max_sales_Chennai = np.argmax(Chennai_product_total)
+print("flat_index_top_product_chennai",index_max_sales_Chennai)
 
-ws.append(["Chennai" , products[index_top_product_Chennai] , max_sales_Chennai])
-
+ws.append(["Chennai" , products[index_max_sales_Chennai] , max_sales_Chennai])
 ws.append([])
 
-#2.Find total sales per day, means add all cities + all products for each day , o/p 1d array (5,)
+#2.Find total sales per day(column) accross all city blocks, means add all cities + all products for each day , o/p 1d array (5,)
 #Day1
 #Day 1 = mumbai P1..P10 + delhi P1..P10 + chennai P1..P10
 ##Axis 0 = city , Axis 1 = Products , Axis 2 = Days
@@ -158,9 +152,9 @@ ws.append(["Total sales per day accros each city"])
 ws.append(["total sales"] + days )
 ws.append(["total sales"] + total_sales_per_day_across_allcities.tolist() )
 
-#3.Find total sales per product , across all cities , total_sales> 500
+#3.Find total sales per product , across all cities , total_sales> 2000
 #suppose P1
-#mumbai_block[P1] + delhi_block[P1]  + chennai_block[P1]  > 2000
+#mumbai_block[P1 row] + delhi_block[P1 row]  + chennai_block[P1 row]  > 2000
 
 ws.append([])
 
@@ -171,23 +165,20 @@ ws.append(["total sales per product"] + products )
 ws.append(["total sales per product"] + total_sales_per_product_across_allcities.tolist() )
 
 
-
-#Get the 1-D array of indices
-(high_idx,) = np.where(total_sales_per_product_across_allcities > 2000)  # high_idx is array([0, 2])
+#Get total sales>2000
+(high_idx,) = np.where(total_sales_per_product_across_allcities > 2000)  # high_idx is array([0, 2]) , high_idx, converted tuple into array
 print(high_idx,)
 ws.append(["Products Total Sales  greater than 2000"])
 ws.append(["Product", "Total_Sales"])
 for i in high_idx:
     ws.append([products[i], total_sales_per_product_across_allcities[i]])
-
-
 ws.append([])
+
 #Add festival bonus using broadcasting 
 bonus_per_day = np.array([ 100,300,500,700,900])
 print(bonus_per_day.shape) #shape (5,) 1D array
-#internally python stratches (5,1) to (1,1,5) # 5days , per day
+#internally python stratches (5,1) to (1,1,5) # 5days , per day bonus
 print(sales_data.shape)# shape  (3,10,5) #here also 5 is day
-# so reshaping bonus needed 
 
 sales_data_with_bonus = sales_data + bonus_per_day
 print(sales_data_with_bonus)
@@ -197,10 +188,11 @@ ws.append(["Days"] + ["Bonus"] )
 for  day, bonus in zip(days,bonus_per_day):
     #ws.append([department] + bonus_score.tolist())
      ws.append([day] + [bonus])
+     ws.append([])
 
 #sales  for each city block after bonus
 
-ws.append([])
+ws.append(["Sales after addding bounus day-wise"])
 ws.append(["City","Products"] + days)
 for city_index,city_value in enumerate(cities):
     for product_index,product_value in enumerate(products):
@@ -208,6 +200,8 @@ for city_index,city_value in enumerate(cities):
 
 
 wb.save("Products.xlsx")
+#git config --global user.name "pranali-tajane"
+# git config --global user.email "pranalitajne274@gmail.com"
 
 
 #flat index
