@@ -1,0 +1,11 @@
+emp_id,name,department,job,city,salary,bonus,joining_year,performance_rating,sales
+101,Pranali,IT,Engineer,Pune,80000,5000,2020,4,200000
+102,Mark,IT,Engineer,Bangalore,90000,7000,2019,5,350000
+103,Amit,HR,Manager,Mumbai,120000,15000,2018,3,150000
+104,Sona,Finance,Analyst,Pune,70000,3000,2021,4,120000
+105,Tej,IT,Engineer,US,95000,6000,2017,5,400000
+106,Mani,HR,Recruiter,Mumbai,60000,2000,2022,2,80000
+107,Duggu,Finance,Manager,Pune,110000,10000,2016,5,500000
+108,John,IT,Architect,US,150000,20000,2015,5,600000
+109,Neha,HR,Recruiter,Bangalore,65000,2500,2021,3,100000
+110,Roy,Finance,Analyst,Delhi,72000,3500,2020,4,140000
